@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Lovely Sister</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #000, #fff);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        color: #fff;
+        transition: background 1s;
+        overflow: hidden;
+    }
+
+    .box {
+        background: rgba(0,0,0,0.8);
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        width: 90%;
+        max-width: 350px;
+        z-index: 2;
+        position: relative;
+    }
+
+    h1 {
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+
+    button {
+        padding: 10px 22px;
+        font-size: 16px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        margin: 10px;
+    }
+
+    #yes {
+        background: white;
+        color: black;
+    }
+
+    #no {
+        background: black;
+        color: white;
+        position: absolute;
+    }
+
+    /* Hearts */
+    .heart {
+        position: fixed;
+        font-size: 24px;
+        animation: float 4s linear infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    /* Gift */
+    .gift {
+        margin-top: 25px;
+        font-size: 60px;
+        cursor: pointer;
+        display: none;
+        animation: bounce 1.2s infinite;
+    }
+
+    @keyframes bounce {
+        0%,100% { transform: translateY(0); }
+        50% { transform: translateY(-12px); }
+    }
+
+    .gift-text {
+        color: pink;
+        font-size: 18px;
+        display: none;
+    }
+
+    .message {
+        margin-top: 15px;
+        font-size: 14px;
+        display: none;
+        line-height: 1.5;
+        white-space: pre-line;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box" id="mainBox">
+    <h1>My lovely cutu sister 💕<br>Do you love me?</h1>
+
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+
+    <div class="gift" id="gift">🎁</div>
+    <div class="gift-text" id="giftText">This is for u 💖</div>
+
+    <div class="message" id="msg">
+( Hii my cutu sister  
+Me yours bodyguard bahiyuuu (cutuu)  
+I have make this present for you....  
+too express that i have got a wonderfull sister from another woman )
+    </div>
+</div>
+
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_9c1fa8bfe6.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const gift = document.getElementById("gift");
+    const giftText = document.getElementById("giftText");
+    const msg = document.getElementById("msg");
+    const music = document.getElementById("music");
+
+    /* Save original text for typing */
+    const fullText = msg.innerHTML;
+    msg.innerHTML = "";
+    let index = 0;
+
+    /* NO button runs away */
+    noBtn.addEventListener("mouseenter", () => {
+        const x = Math.random() * 200 - 100;
+        const y = Math.random() * 120 - 60;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    /* NO clicked */
+    noBtn.addEventListener("click", () => {
+        document.body.style.background = "black";
+        document.getElementById("mainBox").innerHTML = "<h1>😢</h1>";
+    });
+
+    /* YES clicked */
+    yesBtn.addEventListener("click", () => {
+        gift.style.display = "block";
+        giftText.style.display = "block";
+        music.play();
+        createHearts();
+    });
+
+    /* Gift clicked → typing starts */
+    gift.addEventListener("click", () => {
+        gift.style.animation = "none";
+        gift.innerHTML = "💖";
+        msg.style.display = "block";
+        typeText();
+    });
+
+    /* Slow typing animation */
+    function typeText() {
+        if (index < fullText.length) {
+            msg.innerHTML += fullText.charAt(index);
+            index++;
+            setTimeout(typeText, 55); // slow emotional typing
+        }
+    }
+
+    /* Hearts */
+    function createHearts() {
+        for (let i = 0; i < 25; i++) {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.top = "100vh";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+    }
+</script>
+
+</body>
+</html>
